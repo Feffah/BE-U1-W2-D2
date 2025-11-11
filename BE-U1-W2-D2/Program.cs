@@ -21,7 +21,7 @@ switch (scelta)
 
             Console.WriteLine("\nINFORMAZIONI PERSONALI");
 
-            do
+            do //NOME
             {
                 Console.WriteLine("\nNome:");
                 cv.InformazioniPersonali.Nome = Console.ReadLine();
@@ -34,14 +34,48 @@ switch (scelta)
 
 
 
-            Console.WriteLine("\nInserisci il tuo Cognome:");
-            cv.InformazioniPersonali.Cognome = Console.ReadLine();
 
-            Console.WriteLine("\nInserisci il tuo Telefono:");
-            cv.InformazioniPersonali.Telefono = Console.ReadLine();
+            do//COGNOME
+            {
+                Console.WriteLine("\nCognome:");
+                cv.InformazioniPersonali.Cognome = Console.ReadLine();
 
-            Console.WriteLine("\nInserisci la tua Email:");
-            cv.InformazioniPersonali.Email = Console.ReadLine();
+                if (string.IsNullOrWhiteSpace(cv.InformazioniPersonali.Cognome))
+                {
+                    Console.WriteLine("Campo vuoto, inserisci il tuo cognome");
+                }
+            } while (string.IsNullOrWhiteSpace(cv.InformazioniPersonali.Cognome));
+
+
+
+            do//TELEFONO
+            {
+                Console.WriteLine("\nTelefono:");
+                cv.InformazioniPersonali.Telefono = Console.ReadLine();
+
+                if (string.IsNullOrWhiteSpace(cv.InformazioniPersonali.Telefono))
+                {
+                    Console.WriteLine("Campo vuoto, inserisci il tuo numero di telefono");
+                }else if (cv.InformazioniPersonali.Telefono.Length != 10)
+                {
+                    Console.WriteLine("Numero di telefono non valido");
+                }
+            } while (string.IsNullOrWhiteSpace(cv.InformazioniPersonali.Telefono) || cv.InformazioniPersonali.Telefono.Length != 10));
+
+
+
+            do//EMAIL
+            {
+                Console.WriteLine("\nEmail:");
+                cv.InformazioniPersonali.Email = Console.ReadLine();
+
+                if (string.IsNullOrWhiteSpace(cv.InformazioniPersonali.Email))
+                {
+                    Console.WriteLine("Campo vuoto, inserisci la tua mail");
+
+                }
+            } while (string.IsNullOrWhiteSpace(cv.InformazioniPersonali.Email));
+
 
             Info.Add(cv);
         }
